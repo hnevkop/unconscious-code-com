@@ -1,0 +1,30 @@
+---
+import BrandLogo from './BrandLogo.astro';
+---
+
+<header class="site-header">
+	<a href="/" class="site-header-link">
+		<BrandLogo height={48} />
+	</a>
+</header>
+
+<style>
+	.site-header {
+		position: absolute;
+		inset: 0 0 auto;
+		z-index: 1;
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 1.5rem;
+	}
+
+	.site-header-link {
+		display: inline-block;
+	}
+
+	.site-header-link:focus-visible {
+		outline: 2px solid var(--color-accent-secondary);
+		outline-offset: 6px;
+		border-radius: 4px;
+	}
+</style>

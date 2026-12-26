@@ -1,0 +1,18 @@
+---
+import logo from '../assets/brand/unconscious-code-logo-on-dark.svg';
+
+interface Props {
+	height: number;
+}
+
+const { height } = Astro.props;
+const width = Math.round((height * logo.width) / logo.height);
+---
+
+<img src={logo.src} alt="Unconscious Code" width={width} height={height} class="brand-logo" />
+
+<style>
+	.brand-logo {
+		display: block;
+	}
+</style>

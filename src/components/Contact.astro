@@ -1,4 +1,5 @@
 ---
+import BrandLogo from './BrandLogo.astro';
 ---
 
 <section id="contact">
@@ -56,8 +57,11 @@
 		</div>
 	</div>
 	<footer class="footer">
+		<div class="footer-brand">
+			<BrandLogo height={56} />
+		</div>
+		<p>Unconscious Code is the personal brand of Přemysl Hněvkovský.</p>
 		<p>&copy; 2026 Přemysl Hněvkovský. Built with passion and precision.</p>
-		<p class="footer-domain">unconscious-code.com</p>
 	</footer>
 </section>
 
@@ -233,9 +237,10 @@
 		margin: 0.5rem 0;
 	}
 
-	.footer-domain {
-		color: var(--color-accent-secondary);
-		font-weight: 500;
+	.footer-brand {
+		display: flex;
+		justify-content: center;
+		margin-bottom: 1.5rem;
 	}
 
 	@media (max-width: 768px) {
