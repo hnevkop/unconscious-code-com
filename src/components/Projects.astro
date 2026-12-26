@@ -1,5 +1,8 @@
 ---
-import musepoetsIcon from '../assets/brand/musepoets-icon.png';
+import type { ImageMetadata } from 'astro';
+import musepoetsLogo from '../assets/brand/musepoets-icon.png';
+import tradeDialerLogo from '../assets/brand/trade-dialer-icon.svg';
+import zahrajToLogo from '../assets/brand/zahraj-to-icon.svg';
 
 interface Project {
 	title: string;
@@ -7,7 +10,10 @@ interface Project {
 	description: string;
 	tags: string[];
 	color: string;
-	iconType: 'trading' | 'poetry' | 'consciousness';
+	/** Without a logo the card shows the generic consciousness icon. */
+	logo?: Pick<ImageMetadata, 'src'>;
+	/** Short label for projects that are not live yet. */
+	status?: string;
 }
 
 const projects: Project[] = [
@@ -17,7 +23,7 @@ const projects: Project[] = [
 		description: "Global stock market hours and index tracker. Monitor 15+ exchanges worldwide with live countdowns, real-time index prices, and market status indicators.",
 		tags: ["Finance", "Global Markets", "Real-time", "Free Tool"],
 		color: "var(--color-accent)",
-		iconType: "trading"
+		logo: tradeDialerLogo
 	},
 	{
 		title: "musepoets",
@@ -25,7 +31,16 @@ const projects: Project[] = [
 		description: "A quiet place to read, write and share poems. Turn a poem into an image or a short video without an account, or read the classics next to living poets.",
 		tags: ["Poetry", "Images & Video", "Classics", "Czech & English"],
 		color: "var(--color-accent-tertiary)",
-		iconType: "poetry"
+		logo: musepoetsLogo
+	},
+	{
+		title: "zahraj.to",
+		url: "https://zahraj.to",
+		description: "Czech chord and lyrics app for guitar and ukulele. Play hands-free with auto-scroll, transpose songs live and look up chord diagrams, all without ads.",
+		tags: ["Music", "Guitar & Ukulele", "Czech", "No Ads"],
+		color: "#22c55e",
+		logo: zahrajToLogo,
+		status: "Launching in 2027"
 	},
 	{
 		title: "Unconscious.me",
@@ -33,7 +48,7 @@ const projects: Project[] = [
 		description: "Digital space exploring the intersection of AI, psychology, and the unconscious mind. An experimental journey into how technology can illuminate hidden aspects of human cognition.",
 		tags: ["AI", "Psychology", "Unconscious", "Experimental"],
 		color: "var(--color-accent-secondary)",
-		iconType: "consciousness"
+		status: "Under construction"
 	}
 ];
 ---
@@ -51,17 +66,9 @@ const projects: Project[] = [
 			<div class="project-card" style={`--card-color: ${project.color}`}>
 				<a href={project.url} target="_blank" rel="noopener noreferrer" class="project-link">
 					<div class="project-icon">
-						{project.iconType === 'trading' && (
-							<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-								<path d="M8 36L18 24L26 30L40 12" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-								<path d="M32 12H40V20" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-								<path d="M8 8V40H40" stroke="currentColor" stroke-width="2" opacity="0.4"/>
-							</svg>
-						)}
-						{project.iconType === 'poetry' && (
-							<img src={musepoetsIcon.src} alt="" width="64" height="64" class="project-logo" />
-						)}
-						{project.iconType === 'consciousness' && (
+						{project.logo ? (
+							<img src={project.logo.src} alt="" width="64" height="64" class="project-logo" />
+						) : (
 							<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 								<circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2" opacity="0.3"/>
 								<circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="2" opacity="0.5"/>
@@ -75,7 +82,10 @@ const projects: Project[] = [
 					</div>
 					<div class="project-content">
 						<div class="project-header">
-							<h3 class="project-title">{project.title}</h3>
+							<div class="project-heading">
+								<h3 class="project-title">{project.title}</h3>
+								{project.status && <span class="project-status">{project.status}</span>}
+							</div>
 							<svg class="external-link" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 								<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 							</svg>
@@ -164,6 +174,7 @@ const projects: Project[] = [
 
 	.project-logo {
 		display: block;
+		border: 1px solid var(--color-surface-light);
 		border-radius: 14px;
 		transition: transform 0.3s ease;
 	}
@@ -191,6 +202,19 @@ const projects: Project[] = [
 		justify-content: space-between;
 		align-items: start;
 		margin-bottom: 1rem;
+	}
+
+	.project-heading {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 1rem;
+	}
+
+	.project-status {
+		color: var(--card-color);
+		font-size: 0.95rem;
+		font-weight: 500;
 	}
 
 	.project-title {
