@@ -1,11 +1,13 @@
 ---
+import musepoetsIcon from '../assets/brand/musepoets-icon.png';
+
 interface Project {
 	title: string;
 	url: string;
 	description: string;
 	tags: string[];
 	color: string;
-	iconType: 'trading' | 'consciousness';
+	iconType: 'trading' | 'poetry' | 'consciousness';
 }
 
 const projects: Project[] = [
@@ -16,6 +18,14 @@ const projects: Project[] = [
 		tags: ["Finance", "Global Markets", "Real-time", "Free Tool"],
 		color: "var(--color-accent)",
 		iconType: "trading"
+	},
+	{
+		title: "musepoets",
+		url: "https://musepoets.app",
+		description: "A quiet place to read, write and share poems. Turn a poem into an image or a short video without an account, or read the classics next to living poets.",
+		tags: ["Poetry", "Images & Video", "Classics", "Czech & English"],
+		color: "var(--color-accent-tertiary)",
+		iconType: "poetry"
 	},
 	{
 		title: "Unconscious.me",
@@ -47,6 +57,9 @@ const projects: Project[] = [
 								<path d="M32 12H40V20" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 								<path d="M8 8V40H40" stroke="currentColor" stroke-width="2" opacity="0.4"/>
 							</svg>
+						)}
+						{project.iconType === 'poetry' && (
+							<img src={musepoetsIcon.src} alt="" width="64" height="64" class="project-logo" />
 						)}
 						{project.iconType === 'consciousness' && (
 							<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -149,6 +162,16 @@ const projects: Project[] = [
 		transition: all 0.3s ease;
 	}
 
+	.project-logo {
+		display: block;
+		border-radius: 14px;
+		transition: transform 0.3s ease;
+	}
+
+	.project-card:hover .project-logo {
+		transform: scale(1.1);
+	}
+
 	.project-card:hover .project-icon {
 		background: var(--card-color);
 	}
@@ -226,7 +249,7 @@ const projects: Project[] = [
 
 		.project-icon {
 			width: 100%;
-			height: 80px;
+			height: 96px;
 			border-right: none;
 			border-bottom: 1px solid var(--color-surface-light);
 		}
